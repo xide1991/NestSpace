@@ -212,9 +212,11 @@ object ApkInspector {
     @Suppress("DEPRECATION")
     private fun signingCertDigests(info: PackageInfo): Set<String> {
         val certificates = buildList {
-            info.signingInfo?.apkContentsSigners?.let(::addAll)
-            info.signingInfo?.signingCertificateHistory?.let(::addAll)
-            info.signatures?.let(::addAll)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        info.signingInfo?.apkContentsSigners?.let(::addAll)
+        info.signingInfo?.signingCertificateHistory?.let(::addAll)
+    }
+    info.signatures?.let(::addAll)
         }
         return certificates
             .map { signature ->
