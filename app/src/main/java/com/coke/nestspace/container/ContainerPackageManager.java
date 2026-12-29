@@ -1522,7 +1522,7 @@ public class ContainerPackageManager extends DelegatingPackageManager {
                     TAG,
                     "target signature query flags=" + flags
                             + " legacy=" + signatureCount
-                            + " signingInfo=" + (result.value.signingInfo != null)
+                            + " signingInfo=" + (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && result.value.signingInfo != null)
                             + " digest=" + signatureDigest(result.value)
             );
         }
@@ -1632,7 +1632,9 @@ public class ContainerPackageManager extends DelegatingPackageManager {
                 hasFlag(flags, PackageManager.GET_SIGNING_CERTIFICATES);
         if (!signatures && !signingCertificates) {
             copy.signatures = null;
-            copy.signingInfo = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        copy.signingInfo = null;
+    }
         }
     }
 
