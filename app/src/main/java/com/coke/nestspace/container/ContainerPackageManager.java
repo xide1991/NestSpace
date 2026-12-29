@@ -1633,8 +1633,8 @@ public class ContainerPackageManager extends DelegatingPackageManager {
         if (!signatures && !signingCertificates) {
             copy.signatures = null;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-        copy.signingInfo = null;
-    }
+             copy.signingInfo = null;
+           }
         }
     }
 
